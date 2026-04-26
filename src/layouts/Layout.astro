@@ -1,0 +1,32 @@
+---
+// src/layouts/Layout.astro
+import '../styles/global.css'; // Importa estilos globales para el layout, asegurando que se apliquen a toda la página.
+interface Props {
+  title: string; // Título de la página, que se mostrará en el encabezado y en la pestaña del navegador.
+}
+
+const { title } = Astro.props; // Desestructuración de las propiedades para obtener el título.
+---
+
+<!DOCTYPE html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+        <meta name="description" content="Constellarity - IA Theorycrafting Lab" />
+        <meta name="viewport" content="width=device-width" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta name="generator" content={Astro.generator} />
+        <title>{title}</title>
+    </head>
+	<body class="bg-slate-950 m-0 p-0 overflow-hidden">
+        <slot /> {/* El slot es donde se renderizará el contenido específico de cada página que use este layout. */}
+    </body>
+</html>
+
+{/* Estilos globales para el layout, aplicados a todo el cuerpo de la página. */}
+<style is:global>
+    :root {
+        --color-fontaine: #00ffff; /* Color personalizado para elementos relacionados con Fontaine. */
+    }
+
+</style>
