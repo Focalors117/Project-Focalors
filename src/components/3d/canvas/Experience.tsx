@@ -1,6 +1,12 @@
-import { OrbitControls, Stars} from '@react-three/drei';
+// src/components/3d/canvas/Experience.tsx
+
+import { Environment, OrbitControls, Sparkles, Stars } from '@react-three/drei';
 import { HexagonPanel } from '../interface/HexagonPanel.tsx';
 import { calculateCircularPosition } from '../../../utils/math.ts';
+import { FurinaModel } from '../entities/FurinaModel.tsx';
+import { Suspense } from 'react';
+import { StageFloor } from '../stage/StageFloor.tsx';
+
 
 
 export const Experience = () => {
@@ -14,13 +20,29 @@ export const Experience = () => {
             makeDefault // Indica que es la camara principal
             enableDamping={true} // Habilita el amortiguamiento para un movimiento más suave de la cámara.
             dampingFactor={0.05} // Factor de amortiguamiento que controla la velocidad de desaceleración del movimiento de la cámara.
+            maxPolarAngle={Math.PI / 2 + (-0.1)} // Limita el ángulo polar para evitar que la cámara gire por debajo del suelo.
+            minDistance={2} // Distancia mínima a la que la cámara puede acercarse al objetivo.
+            maxDistance={10} // Distancia máxima a la que la cámara puede alejarse del objetivo.
         />
 
         <ambientLight intensity={0.5} />            {/* Luz ambiental que ilumina toda la escena de manera uniforme. */}
-        
         <pointLight position={[10, 10, 10]} intensity={1.5} color="#00ffff" />  {/* Luz puntual que emite luz desde un punto específico en el espacio. */}
 
-        
+        <Environment preset="city" environmentIntensity={0.2}/> {/* Agrega un entorno predefinido de tipo "city" para mejorar la iluminación y los reflejos en la escena. */}
+
+        <Sparkles
+            count={80} // Número total de burbujas en la escena.
+            scale={6} // Escala general de las burbujas (10 para cubrir un área más amplia).
+            size={8} // Tamaño base de cada burbuja.
+            speed={0.5} // Velocidad de movimiento de las burbujas (0.5 para un movimiento suave).
+            color="#00ffff" // Color de las burbujas (un azul brillante para simular energía).
+            opacity={0.6} // Opacidad de las burbujas (0.6 para un efecto semitransparente).
+        />
+
+        <Suspense fallback={null}>
+            <FurinaModel /> {/* Renderiza el modelo 3D de Furina dentro de un Suspense para manejar la carga asíncrona del modelo. */}
+            <StageFloor /> {/* Agrega el suelo reflectante a la escena. */}
+        </Suspense>
         {/* Paneles hexagonales dispuestos en un círculo. */}
         <HexagonPanel position={calculateCircularPosition(0, totalPanels, radius)} title="Panel 1" />
         <HexagonPanel position={calculateCircularPosition(1, totalPanels, radius)} title="Panel 2" />
