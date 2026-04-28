@@ -1,17 +1,19 @@
 // src/components/3d/canvas/Experience.tsx
 
-import { Environment, OrbitControls, Sparkles, Stars } from '@react-three/drei';
-import { HexagonPanel } from '../interface/HexagonPanel.tsx';
+import { Environment, OrbitControls, Sparkles, Stars, Html } from '@react-three/drei';
 import { calculateCircularPosition } from '../../../utils/math.ts';
 import { FurinaModel } from '../entities/FurinaModel.tsx';
 import { Suspense } from 'react';
 import { StageFloor } from '../stage/StageFloor.tsx';
+import CharacterQuickSelect from '../../ui/CharacterQuickSelect';
+import { DynamicHexagon } from '../interface/DynamicHexagon.tsx';
 
 
 
 export const Experience = () => {
 
-    const totalPanels = 4; // Número total de paneles hexagonales que queremos mostrar.
+    const categories = ['stats', 'talents', 'constellations', 'passives'] as const;
+    const totalPanels = categories.length; // Número total de paneles hexagonales que queremos mostrar.
     const radius = 4; // Radio del círculo en el que se colocarán los paneles.
 
   return (
@@ -43,11 +45,20 @@ export const Experience = () => {
             <FurinaModel /> {/* Renderiza el modelo 3D de Furina dentro de un Suspense para manejar la carga asíncrona del modelo. */}
             <StageFloor /> {/* Agrega el suelo reflectante a la escena. */}
         </Suspense>
+        {/* Overlay UI: selector rápido de personajes en la esquina superior izquierda */}
+        <Html fullscreen>
+            <div className="absolute top-5 left-5">
+                <CharacterQuickSelect />
+            </div>
+        </Html>
         {/* Paneles hexagonales dispuestos en un círculo. */}
-        <HexagonPanel position={calculateCircularPosition(0, totalPanels, radius)} title="Panel 1" />
-        <HexagonPanel position={calculateCircularPosition(1, totalPanels, radius)} title="Panel 2" />
-        <HexagonPanel position={calculateCircularPosition(2, totalPanels, radius)} title="Panel 3" />
-        <HexagonPanel position={calculateCircularPosition(3, totalPanels, radius)} title="Panel 4" />
+        {categories.map((category, index) => (
+            <DynamicHexagon
+                key={category}
+                position={calculateCircularPosition(index, totalPanels, radius)}
+                category={category}
+            />
+        ))}
 
         <Stars // Agrega un fondo de estrellas a la escena.
             radius={65} // Radio del cielo de estrellas.
